@@ -1,0 +1,163 @@
+{
+  "bolt_diy": {
+    "version": "v1.0.3",
+    "commit": "55801025819399b5616056474fb4190df555f128"
+  },
+  "common_brief_sha256": "11c61f9aa23d3d312316ba37306e017ba1b112d9321332841c58c290d0011311",
+  "runs": [
+    {
+      "model": "gpt-6.2-astra",
+      "model_label": "Astra Ultra",
+      "title": "Mournvale — The Siege Chronicle",
+      "branch": "bolt-astra-ultra",
+      "directory": "62астра_ультра_bolt_diy",
+      "git_tree": "3f56eb521c3e2fb587feaef49b70485361ba6d63",
+      "commit": "3e558269d99cb0f2f64b69d95b0149b2937e27cb",
+      "preview": "tools/bolt-diy/previews/astra.webp",
+      "reasoning_effort": "ultra",
+      "provider": "OpenAILike",
+      "endpoint": "/api/chat",
+      "mode": "build",
+      "turn_count": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "request_sha256": "7136f9a2a95694f5f76fd1668dd2fb37986cb433046e74fd0e2df4ef931b130b",
+          "artifact_sha256": "6e39eb6b171a8958fd41523ee880a314352cc96a29385b58a0f8dea120e0f290",
+          "raw_sse_sha256": "d7adb170bcb3766fbc0267628d6c3e84375d9ce13445a8ba8bd9a5b4d67e3305",
+          "segment_count": 2,
+          "segment_finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "files": [
+            ".gitignore",
+            "README.md",
+            "package.json",
+            "public/art.js",
+            "public/client.js",
+            "public/index.html",
+            "public/mark.svg"
+          ]
+        },
+        {
+          "turn": 2,
+          "request_sha256": "f0b8e3191dd822c818b0d09cad46e4e40752d2471badf401af3c245996f6a805",
+          "artifact_sha256": "98d510e89788c93389f590dd8f86006f7daed45b4587765e18598783d7c14c00",
+          "raw_sse_sha256": "cf577b4df4824a7ca8f8cf13a86559b404dc963ce520f23d80a81f429d0cf7d6",
+          "segment_count": 2,
+          "segment_finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "files": [
+            "public/style.css",
+            "server.js",
+            "smoke.js",
+            "world.js"
+          ]
+        }
+      ],
+      "provider_segments": 4,
+      "export_verified_by": [
+        "StreamingMessageParser",
+        "EnhancedStreamingMessageParser"
+      ],
+      "file_count": 11,
+      "file_manifest_sha256": "aae0ad92ffe42b2082d805a57389389d53737ceec4f2952e2025e459be5a87a3",
+      "file_sha256": {
+        ".gitignore": "196ac76591a3ec6b02df6af213745ec9c554362f46ab920541ee7f20edd8244c",
+        "README.md": "be3bf37f84ebd5c24b7ce7304c5f45cf50fba75270deb33d1126592c12d7f165",
+        "package.json": "53c1ef7525eeaef2dd3ccdb89201e9dc8b0e293d6d7e2f3fc3effaba841ccd95",
+        "public/art.js": "41cf518632cebb34f9dc000f53f87c659e9698afdbd6a41aa7951b7665b62ecf",
+        "public/client.js": "694e26466df7a5d92e11fffee9f142eb614472118256bd23ccd49bb142ec6871",
+        "public/index.html": "82612944c31900e781374cbc8b874166f635c443ebd7aaa445efd4f53dce6015",
+        "public/mark.svg": "99adc5c8d47d0ed6b27e33adfbbe6dea8357bbeb828f9ca38bc1180699e4e06e",
+        "public/style.css": "89901d91ef0127ba0b7822992cbc4356b44ce2e7d0381585555237f8f1f89c7d",
+        "server.js": "8cae3e67def6dfc0c5da4ab49e47ce790d90a95cc273361d8de111cbad66d927",
+        "smoke.js": "1547a2ad5d96d9d97331140f4ae7d72575a591ae2ca94f0a015b61a13fbe68c4",
+        "world.js": "4187e5facd4b8788088a05390a28bb1ef1cec62db88a8eaa4ba196c212a535e0"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_label": "Luna Max",
+      "title": "Gloamward — The Last March",
+      "branch": "bolt-luna-max",
+      "directory": "6луна_макс_bolt_diy",
+      "preview": "tools/bolt-diy/previews/luna.webp",
+      "git_tree": "efc1d0f0b65cd174950dff623dd3dddca6467be7",
+      "commit": "85ad598139734ad5c74f6e00170e3b9f0d7bb905",
+      "reasoning_effort": "max",
+      "provider": "OpenAILike",
+      "endpoint": "/api/chat",
+      "mode": "build",
+      "turn_count": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "request_sha256": "99e8d56c4b53070e58563233ec6b4b9d069d73e2fc31cdb0b9b244e2f8ebf243",
+          "artifact_sha256": "ca9c60dd2db232e6f9eb5d036d6c899dea24ce525c459a1c099ac17d34d369d7",
+          "raw_sse_sha256": "96b54e8bee5970d2841b06cf397f9a777125e314c63f1b5360497d77895b501d",
+          "segment_count": 2,
+          "segment_finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "files": [
+            ".gitignore",
+            "README.md",
+            "package.json",
+            "public/game.js"
+          ]
+        },
+        {
+          "turn": 2,
+          "request_sha256": "6032acf59612fec9d122e9ecacb6a29910ac6fd0a0f6ffd70312f47698fb1af2",
+          "artifact_sha256": "2937ad90178cb1dec564c4588ef4d5e32cd0fa2dd7f8c213e197423ca509cb3e",
+          "raw_sse_sha256": "b5c66fec4f9aabdb3e5d8b0ad0f7836fad277c415442e753c5876422d7b1bb0d",
+          "segment_count": 2,
+          "segment_finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "files": [
+            "public/index.html",
+            "public/styles.css"
+          ]
+        },
+        {
+          "turn": 3,
+          "request_sha256": "4f4b7e0fc849ab1a8d943c1ec2ebc41a1faf103220e96dde27f835dba27c436d",
+          "artifact_sha256": "add6a29f6c9ec5d6105612bc69450a8e26f74181d9181d59ceccd8832aa8e8d7",
+          "raw_sse_sha256": "e02f97df83a7428e072f25f93e27865b0294d5d11ba619d8f2bf83d978381559",
+          "segment_count": 1,
+          "segment_finish_reasons": [
+            "stop"
+          ],
+          "files": [
+            "server.js",
+            "smoke.cjs"
+          ]
+        }
+      ],
+      "provider_segments": 5,
+      "export_verified_by": [
+        "StreamingMessageParser",
+        "EnhancedStreamingMessageParser"
+      ],
+      "file_count": 8,
+      "file_manifest_sha256": "23403fb383224d0e16c03b0a4b04b888c4b59b02a76a94562d16f6ca5594173e",
+      "file_sha256": {
+        ".gitignore": "dd27b969f4a99293e286634c7f36dd1f76a9d9f4f03322baa85377432a1ffd2b",
+        "README.md": "dd08c423d6cf1846e36204ffe777654c855fa7e8232f1f1f85a0b395cfedd07e",
+        "package.json": "69a2ef1b0daa8cecc3aa163d52b106740ec03166528434619792b223d496c5e1",
+        "public/game.js": "a945d669a9cb898a53b2083a6c15a93b7d612abdac4407429dd8b9d77bc17d9d",
+        "public/index.html": "61456956c33fbe077100a3cc0093497d3d08d61e508c4962a7dfb252d90d5cc0",
+        "public/styles.css": "51864adc5c288b50ecc9313775a17c7a2de419f72814c4912331833402373443",
+        "server.js": "cb0540e3f59cb78f7651b0e0a17652a6ca3f32959ecdaa02a9fa84d1abc65bff",
+        "smoke.cjs": "4ff68bbdf47ebd725ef43cb9fa24124c17f913d877db9271503b9dffa3edfd4e"
+      }
+    }
+  ]
+}

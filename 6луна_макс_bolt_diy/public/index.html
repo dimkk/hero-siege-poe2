@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0b11">
+    <meta name="description" content="A shared dark-fantasy siege. Raise your banner, rally a warband, and take the frontier back.">
+    <title>Gloamward — The Last March</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/game.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Gloamward home">
+          <span class="crest" aria-hidden="true"><i></i><b></b><em></em></span>
+          <span><strong>GLOAMWARD</strong><small>THE LAST MARCH</small></span>
+        </a>
+        <div class="world-signal"><span class="signal-dot"></span><span>SHARED FRONTIER</span><b id="online-count">1</b><small>warbands</small></div>
+        <div class="season-mark"><span class="season-rune">Ⅲ</span><span><small>THE LONG NIGHT</small><strong id="season-depth">DEPTH 01</strong></span></div>
+      </header>
+
+      <main>
+        <section class="battle-layout" aria-label="Siege battlefield">
+          <div class="battle-column">
+            <div class="battle-heading">
+              <div><p class="eyebrow"><span class="eyebrow-line"></span> FRONTIER SIEGE <span id="battle-status" class="status-pill">LIVE</span></p>
+                <h1 id="front-name">Cinderfall March</h1>
+                <p id="front-epithet" class="epithet">The briar road burns again</p>
+              </div>
+              <div class="run-meta"><span class="meta-label">SORTIE</span><strong id="sortie-count">001</strong><span class="meta-divider"></span><span class="meta-label">WAVE</span><strong id="wave-count">01 <i>/ 03</i></strong></div>
+            </div>
+
+            <div class="field-frame">
+              <div class="frame-etch etch-top"></div><div class="frame-etch etch-bottom"></div>
+              <canvas id="battlefield" aria-label="Top-down battlefield. Use WASD or click to move, and attack to fight." role="img"></canvas>
+              <div class="field-vignette" aria-hidden="true"></div>
+              <div class="field-hud hud-top-left">
+                <div class="objective-icon">⌖</div><div><small>FRONT OBJECTIVE</small><strong>Break the Crown Line</strong></div>
+              </div>
+              <div class="field-hud hud-top-right"><span class="live-dot"></span><span id="field-presence">1 WARBAND IN THE FIELD</span></div>
+              <div class="boss-card" id="boss-card" hidden>
+                <div class="boss-title"><span class="boss-sigil">♜</span><div><small>FRONTIER TYRANT</small><strong id="boss-name">The Ashen Regent</strong></div><span class="boss-crest">✦</span></div>
+                <div class="boss-track"><i id="boss-health"></i></div>
+              </div>
+              <div class="field-hud hud-bottom-left"><span class="faction-emblem" id="faction-emblem">✧</span><span><strong id="field-player">Warden</strong><small id="field-level">LEVEL 01 · 100 VITALITY</small></span></div>
+              <div class="field-hud hud-bottom-right"><span class="keycap">W A S D</span><small>MOVE</small><span class="keycap">SPACE</span><small>CLEAVE</small></div>
+              <div id="battle-banner" class="battle-banner" hidden><span class="banner-rune">♢</span><strong>THE FRONT IS YOURS</strong><small>Collect spoils to carry your campaign forward.</small></div>
+            </div>
+
+            <div class="field-footnote"><span><i class="footnote-mark"></i><span id="battle-message">The front is yours. Hold the line.</span></span><span class="sync-state"><i></i>FRONTIER SYNCED</span></div>
+
+            <div class="action-deck" aria-label="Battle orders">
+              <div class="vitality-block">
+                <div class="vitality-label"><span>VITALITY</span><strong id="hp-text">100 <i>/ 100</i></strong></div>
+                <div class="vitality-track"><i id="hp-bar"></i><b></b></div>
+                <div class="vitality-meta"><span><span class="heart-mark">♥</span> <span id="down-count">NO FALLS</span></span><span id="potion-count">3 TONICS</span></div>
+              </div>
+              <div class="orders">
+                <button class="order-button primary" id="attack-button" aria-label="Attack with your spear">
+                  <span class="order-glyph">╱</span><span><strong>Strike</strong><small>CLICK · LMB</small></span><kbd>1</kbd>
+                </button>
+                <button class="order-button cleave" id="cleave-button" aria-label="Use a sweeping cleave">
+                  <span class="order-glyph">✦</span><span><strong>Cleave</strong><small>SPACE · 1.1S</small></span><kbd>2</kbd>
+                </button>
+                <button class="order-button" id="command-button" aria-label="Change troop formation">
+                  <span class="order-glyph">♜</span><span><strong id="command-title">Advance</strong><small id="command-subtitle">TROOPS ENGAGED</small></span><kbd>3</kbd>
+                </button>
+                <button class="order-button tonic" id="potion-button" aria-label="Drink a healing tonic">
+                  <span class="order-glyph">◈</span><span><strong>Tonics</strong><small>HEAL 46</small></span><kbd>4</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="war-room" aria-label="War room and campaign">
+            <section class="commander-card">
+              <div class="card-cap"><span>FIELD COMMAND</span><span class="cap-rune">✳</span></div>
+              <div class="commander-row"><div class="avatar-frame"><span id="avatar-sigil">?</span><i></i></div><div class="commander-id"><strong id="commander-name">Finding your standard…</strong><small><span id="commander-faction">FACTION UNCHOSEN</span> <b>·</b> <span id="commander-level">LV 01</span></small></div><div class="coin-purse"><span>◈</span><strong id="coin-count">80</strong></div></div>
+              <div class="commander-progress"><span>RENOWN</span><div class="renown-track"><i id="xp-bar"></i></div><small id="xp-text">0 / 100</small></div>
+              <div class="commander-tools"><button id="recruit-button" class="tool-button"><span class="tool-glyph">♟</span><span><strong>Recruit</strong><small><b>22</b> crowns</small></span><span class="tool-end">+</span></button><button id="inventory-button" class="tool-button"><span class="tool-glyph">♢</span><span><strong>Relics</strong><small><b id="loot-count">0</b> carried</small></span><span class="tool-end">→</span></button></div>
+            </section>
+
+            <section class="map-card">
+              <div class="card-cap"><span>THE FRACTURED REALM</span><span class="map-depth" id="map-depth">01</span></div>
+              <div class="territory-list" id="territory-list"></div>
+              <div class="map-legend"><i class="legend-ember"></i> EMBER SYNOD <span></span><i class="legend-veil"></i> VEILBORN</div>
+            </section>
+
+            <section class="warband-card">
+              <div class="card-cap"><span>YOUR WARBAND</span><span class="party-count" id="party-count">02 / 08</span></div>
+              <div class="troop-row"><div class="troop-icon">♟</div><div class="troop-copy"><strong>Oathbound shieldbearers</strong><small>Veterans of the Black Road</small></div><div class="troop-number" id="unit-count">02</div></div>
+              <button class="command-toggle" id="aside-command"> <span class="command-pip"></span><span id="stance-copy">Marching in assault formation</span><b>↗</b></button>
+            </section>
+
+            <section class="roster-card">
+              <div class="card-cap"><span>ALLIES AT THE FRONT</span><span class="roster-icon">⌁</span></div>
+              <div id="roster-list" class="roster-list"><span class="roster-empty">The fog keeps its own counsel.</span></div>
+              <div class="allies-foot"><span class="signal-dot"></span><span id="shared-note">Your actions change this shared siege.</span></div>
+            </section>
+          </aside>
+        </section>
+
+        <footer class="bottom-rail"><div class="rail-lore"><span class="rail-sigil">✦</span><div><strong>THE NIGHT HAS NO LAST DAY</strong><small>Every victory deepens the march. Every banner shifts the realm.</small></div></div><div class="rail-status"><span>WASD / CLICK TO MOVE</span><i></i><span>SHARED CAMPAIGN SAVE</span><i></i><span id="network-text">CONNECTING</span></div></footer>
+      </main>
+    </div>
+
+    <div id="oath-overlay" class="modal-scrim" hidden>
+      <div class="oath-modal" role="dialog" aria-modal="true" aria-labelledby="oath-title">
+        <div class="modal-rune">✦</div><p class="eyebrow">THE REALM IS FRACTURED</p><h2 id="oath-title">Choose your standard.</h2><p class="modal-intro">Your banner joins every warband on this frontier. The side with the greater share of battle decides who holds the land.</p>
+        <div class="faction-choices">
+          <button class="faction-choice ember-choice" data-faction="ember"><span class="faction-glyph">☼</span><strong>Ember Synod</strong><small>Oathfire · +3 spear damage</small><i>TAKE THE SUNWARD OATH</i></button>
+          <button class="faction-choice veil-choice" data-faction="veil"><span class="faction-glyph">◖</span><strong>Veilborn</strong><small>Moonveil · warded by the dusk</small><i>TAKE THE VEIL OATH</i></button>
+        </div>
+        <div class="modal-foot"><span class="modal-lock">♧</span><span>Your choice is saved to this browser’s champion.</span></div>
+      </div>
+    </div>
+
+    <div id="spoils-overlay" class="modal-scrim" hidden>
+      <div class="oath-modal spoils-modal" role="dialog" aria-modal="true" aria-labelledby="spoils-title">
+        <div class="modal-rune spoils-rune">♢</div><p class="eyebrow">SIEGE WON · FRONTIER CLAIMED</p><h2 id="spoils-title">The night gives way.</h2><p class="modal-intro" id="spoils-copy">Your banners have changed the map.</p>
+        <div class="reward-card"><span class="reward-sigil" id="reward-sigil">✧</span><div><small>RELIC RECOVERED</small><strong id="reward-name">Cinderglass Signet</strong><i id="reward-rarity">RARE · FROM THE FRONT</i></div><span class="reward-star">✦</span></div>
+        <div class="reward-tally"><span><b id="reward-xp">+104</b><small>RENOWN</small></span><span><b id="reward-coins">+40</b><small>CROWNS</small></span><span><b>+1</b><small>TONIC</small></span></div>
+        <div class="spoils-actions"><button id="claim-button" class="modal-accept">COLLECT SPOILS <span>→</span></button><button id="next-button" class="modal-later">MARCH AGAIN</button></div>
+        <small class="idempotency-note">Your spoils are recorded once, even if the order is sent again.</small>
+      </div>
+    </div>
+
+    <div id="inventory-overlay" class="modal-scrim" hidden><div class="small-modal" role="dialog" aria-modal="true" aria-labelledby="inventory-title"><button class="modal-close" data-close="inventory-overlay" aria-label="Close">×</button><p class="eyebrow">THE WARDEN’S SATCHEL</p><h2 id="inventory-title">Carried relics</h2><div id="inventory-list" class="inventory-list"></div><p class="modal-footnote">Relics are earned by taking part in a siege and collecting its spoils.</p></div></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
