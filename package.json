@@ -1,0 +1,11 @@
+{
+  "name": "gloamward-last-bell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "smoke": "node smoke.mjs"
+  }
+}

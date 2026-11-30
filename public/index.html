@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#171919">
+    <title>Gloamward: The Last Bell</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="battlefield" width="1280" height="800" aria-label="A pixel-art siege at the edge of Gloamward"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><i></i><b></b></div>
+          <div><strong>GLOAMWARD</strong><span>THE LAST BELL</span></div>
+        </div>
+        <div class="campaign-stamp"><span class="lamp-dot"></span><span>THE LONG NIGHT</span><i></i><b id="world-victories">0</b><span>SEALS BROKEN</span></div>
+        <div class="online-status"><span class="online-pulse"></span><span id="online-count">1</span><span>IN THE SIEGE</span></div>
+      </header>
+
+      <nav class="region-tabs" aria-label="Choose a battlefield">
+        <button class="region-tab active" data-territory="emberfen"><span class="tab-index">I</span><span><strong>EMBERFEN</strong><small>Drowned road</small></span><em id="owner-emberfen">WILD</em></button>
+        <button class="region-tab" data-territory="gloamspire"><span class="tab-index">II</span><span><strong>GLOAMSPIRE</strong><small>Keep without dawn</small></span><em id="owner-gloamspire">WILD</em></button>
+        <button class="region-tab" data-territory="mosswake"><span class="tab-index">III</span><span><strong>MOSSWAKE</strong><small>Where roots remember</small></span><em id="owner-mosswake">WILD</em></button>
+      </nav>
+
+      <section class="objective panel">
+        <div class="eyebrow"><span class="diamond"></span> ACTIVE SIEGE <span class="tier">TIER <b id="tier-value">1</b></span></div>
+        <h1 id="region-title">Emberfen Causeway</h1>
+        <p id="region-subtitle">The drowned road</p>
+        <div class="objective-rule"></div>
+        <div class="objective-row"><span id="objective-label">BREAK THE BELL GATE</span><b id="progress-label">0%</b></div>
+        <div class="progress-track"><i id="siege-progress"></i></div>
+        <div class="objective-row minor"><span id="phase-label">FIRST ASSAULT · WAVE 1</span><span id="enemy-count">9 HOSTILES</span></div>
+        <div class="difficulty"><span>ENDLESS DEPTH</span><button id="tier-down" aria-label="Lower difficulty">−</button><b id="tier-current">01</b><button id="tier-up" aria-label="Raise difficulty">+</button><span class="tier-note">CARRY THE SIEGE ON</span></div>
+      </section>
+
+      <section class="warboard panel">
+        <div class="eyebrow">WARBOARD <span class="board-live"><i></i> SHARED</span></div>
+        <div class="banner-summary"><span id="banner-swatch" class="faction-swatch"></span><div><strong id="faction-name">Unsworn</strong><small id="faction-motto">Choose a banner to enter.</small></div></div>
+        <div class="board-divider"></div>
+        <div class="control-heading"><span>HELD BY</span><strong id="territory-owner">UNCLAIMED</strong></div>
+        <div class="influence-row siege-lead"><span>THIS SIEGE'S EFFORT</span><b id="front-runner">EVEN</b></div>
+        <div class="influence-row"><span class="mini-swatch lantern"></span><span>Lantern Compact</span><b id="lantern-influence">0</b></div>
+        <div class="influence-row"><span class="mini-swatch briar"></span><span>Briar Throne</span><b id="briar-influence">0</b></div>
+        <div class="board-divider thin"></div>
+        <div class="party-heading">YOUR COMPANY <span id="troop-total">5</span></div>
+        <div class="troop-line"><span class="troop-glyph pike-glyph">✣</span><span id="troop-label">Lantern pikes</span><b id="pike-count">4</b></div>
+        <div class="troop-line"><span class="troop-glyph bow-glyph">⌁</span><span id="archer-label">Fen archers</span><b id="archer-count">1</b></div>
+        <div class="company-order"><span>ORDER</span><b id="order-label">RALLY</b><span class="order-signal"></span></div>
+        <div class="online-players" id="player-list"><span class="muted">Waiting for another champion…</span></div>
+      </section>
+
+      <section class="hero-card panel">
+        <div class="hero-crest" aria-hidden="true"><span>✦</span></div>
+        <div class="hero-copy"><div class="eyebrow">WAYFARER <span id="hero-level">LV 01</span></div><strong id="hero-name">The Unsworn</strong><div class="xp-track"><i id="xp-progress"></i></div><small id="xp-label">0 / 120 XP <span>·</span> <b id="essence-label">8 ESSENCE</b></small></div>
+        <button id="recruit-button" class="recruit-button" title="Recruit two pikes · costs 6 essence"><span>+</span><b>RECRUIT</b><small>6 ESSENCE</small></button>
+      </section>
+
+      <div class="combat-hud">
+        <div class="boss-callout" id="boss-callout" hidden><span class="boss-icon">♜</span><div><small>THE KEEP'S LAST WORD</small><strong id="boss-name">The Cinder Bailiff</strong></div><div class="boss-health"><i id="boss-health-bar"></i></div></div>
+        <div class="combat-log" id="combat-log"><span class="log-mark">✦</span><span>THE HOST IS AT THE GATE. BREAK THEIR LINES.</span></div>
+      </div>
+
+      <footer class="commandbar panel">
+        <div class="command-group orders"><span class="command-label">COMPANY ORDERS</span><button data-order="rally" class="order-button selected"><kbd>1</kbd><span>RALLY</span><small>FOLLOW</small></button><button data-order="hold" class="order-button"><kbd>2</kbd><span>HOLD</span><small>NEARBY</small></button><button data-order="charge" class="order-button"><kbd>3</kbd><span>CHARGE</span><small>THE HOST</small></button></div>
+        <div class="command-group controls"><span class="command-label">CHAMPION</span><div class="control-tip"><kbd>W A S D</kbd><span>MOVE</span></div><div class="control-tip"><kbd>CLICK</kbd><span>STRIKE</span></div><button id="ability-button" class="ability-button"><kbd>F</kbd><span>BEACON BURST</span><i id="ability-ready">READY</i></button></div>
+      </footer>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="touch-pad"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+        <div class="touch-actions"><button id="touch-attack">STRIKE</button><button id="touch-ability">BEACON</button></div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="victory-banner" class="victory-banner" hidden><span>✦ SIEGE BROKEN ✦</span><strong id="victory-title">The gate has fallen</strong><small id="victory-detail">A territory turns beneath your banner.</small><button id="victory-dismiss">RETURN TO THE LINE</button></div>
+
+      <section id="banner-picker" class="banner-picker" aria-labelledby="picker-title" hidden>
+        <div class="picker-card panel">
+          <div class="eyebrow"><span class="diamond"></span> YOUR FIRST VOW</div>
+          <h2 id="picker-title">Choose the banner<br>that answers the bell.</h2>
+          <p>Two old powers have come to the Gloamward. Your victories will turn the frontier for everyone.</p>
+          <label class="name-label" for="character-name">CHAMPION'S NAME</label>
+          <input id="character-name" maxlength="20" value="Wayfarer" autocomplete="nickname">
+          <div class="faction-options">
+            <button class="faction-choice lantern-choice" data-faction="lantern"><span class="choice-symbol">✧</span><strong>LANTERN COMPACT</strong><small>Hold the line. Keep one light.</small><i>CHOOSE THIS BANNER →</i></button>
+            <button class="faction-choice briar-choice" data-faction="briar"><span class="choice-symbol">❧</span><strong>BRIAR THRONE</strong><small>Take back what the roots recall.</small><i>CHOOSE THIS BANNER →</i></button>
+          </div>
+          <div class="picker-foot"><span>YOUR CHRONICLE SAVES AUTOMATICALLY</span><span>THE FRONT IS SHARED</span></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>
