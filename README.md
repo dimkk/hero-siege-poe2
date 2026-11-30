@@ -4,8 +4,8 @@
 
 | Версия | Папка | Исходники |
 | --- | --- | --- |
-| AI Studio — Ironbound Siege | [`неон*макс_aistudio`](./неон%2Aмакс_aistudio/) | Снимок прежней `main`, [`0013fb2`](https://github.com/dimkk/hero-siege-poe2/commit/0013fb22e9c909dc164a214651d899c96ad96f64) |
-| ChatGPT Sites — Ashen Front | [`62астра*ультра_chatgpt_sites`](./62астра%2Aультра_chatgpt_sites/) | Ветка [`ashen-front`](https://github.com/dimkk/hero-siege-poe2/tree/ashen-front), [`8fb81e1`](https://github.com/dimkk/hero-siege-poe2/commit/8fb81e199dc4ff48ceafda412d5f52cb425394c0) |
+| AI Studio — Ironbound Siege | [`неон_макс_aistudio`](./неон_макс_aistudio/) | Снимок прежней `main`, [`0013fb2`](https://github.com/dimkk/hero-siege-poe2/commit/0013fb22e9c909dc164a214651d899c96ad96f64) |
+| ChatGPT Sites — Ashen Front | [`62астра_ультра_chatgpt_sites`](./62астра_ультра_chatgpt_sites/) | Ветка [`ashen-front`](https://github.com/dimkk/hero-siege-poe2/tree/ashen-front), [`8fb81e1`](https://github.com/dimkk/hero-siege-poe2/commit/8fb81e199dc4ff48ceafda412d5f52cb425394c0) |
 | v0 — Ashen Reach | [`62луна_v0`](./62луна_v0/) | Ветка [`v0`](https://github.com/dimkk/hero-siege-poe2/tree/v0), [`502678d`](https://github.com/dimkk/hero-siege-poe2/commit/502678da6118e45a36a70a294b0fc869565d36ba) |
 | bolt.diy · Astra Ultra — Mournvale — The Siege Chronicle | [`62астра_ультра_bolt_diy`](./62астра_ультра_bolt_diy/) | Ветка [`bolt-astra-ultra`](https://github.com/dimkk/hero-siege-poe2/tree/bolt-astra-ultra), [`3e55826`](https://github.com/dimkk/hero-siege-poe2/commit/3e558269d99cb0f2f64b69d95b0149b2937e27cb) |
 | bolt.diy · Luna Max — Gloamward — The Last March | [`6луна_макс_bolt_diy`](./6луна_макс_bolt_diy/) | Ветка [`bolt-luna-max`](https://github.com/dimkk/hero-siege-poe2/tree/bolt-luna-max), [`85ad598`](https://github.com/dimkk/hero-siege-poe2/commit/85ad598139734ad5c74f6e00170e3b9f0d7bb905) |
@@ -17,7 +17,7 @@
 Из корня репозитория, используя Bun:
 
 ```sh
-cd './неон*макс_aistudio'
+cd './неон_макс_aistudio'
 bun install --frozen-lockfile
 bun run dev
 ```
@@ -31,7 +31,7 @@ bun run dev
 Для запуска нужны Node.js 22.13+ и npm. Из корня репозитория:
 
 ```sh
-cd './62астра*ультра_chatgpt_sites'
+cd './62астра_ультра_chatgpt_sites'
 npm ci
 npm run build
 ```
