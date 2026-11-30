@@ -1,0 +1,8 @@
+{
+  "name": "Ironbound Siege",
+  "description": "Dark-fantasy Hero Siege MMORPG featuring real-time multiplayer battlefields, deployable faction armies, and a Path of Exile 2-inspired Atlas of Worlds endgame.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
