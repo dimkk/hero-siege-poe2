@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | AI Studio — Ironbound Siege | [`неон*макс_aistudio`](./неон%2Aмакс_aistudio/) | Снимок прежней `main`, [`0013fb2`](https://github.com/dimkk/hero-siege-poe2/commit/0013fb22e9c909dc164a214651d899c96ad96f64) |
 | ChatGPT Sites — Ashen Front | [`62астра*ультра_chatgpt_sites`](./62астра%2Aультра_chatgpt_sites/) | Ветка [`ashen-front`](https://github.com/dimkk/hero-siege-poe2/tree/ashen-front), [`8fb81e1`](https://github.com/dimkk/hero-siege-poe2/commit/8fb81e199dc4ff48ceafda412d5f52cb425394c0) |
-| v0 | [`62луна_v0`](./62луна_v0/) | Папка зарезервирована. Импорт исходников из [v0 Git](https://git.v0.app/dimkks-projects-757b242b/mmorpg-hero-siege-clone.git) ожидает доступа. |
+| v0 — Ashen Reach | [`62луна_v0`](./62луна_v0/) | Ветка [`v0`](https://github.com/dimkk/hero-siege-poe2/tree/v0), [`502678d`](https://github.com/dimkk/hero-siege-poe2/commit/502678da6118e45a36a70a294b0fc869565d36ba) |
 
 ## Ironbound Siege · AI Studio
 
@@ -45,3 +45,19 @@ done
 ```
 
 Запустите `npm run dev` и откройте адрес из терминала. Боевой движок — `app/combat-engine.js`, сервер кампании — `app/api/realm/route.ts`.
+
+## Ashen Reach · v0
+
+В *Factions of the Black March* две фракции борются за три территории. Экспедиции приносят золото и жетоны войны. Отправка армии на выбранный фронт расходует жетон и повышает влияние фракции.
+
+Клиент и сервер работают на Next.js и React. В проекте зафиксирован pnpm 12.3.4. Из корня репозитория:
+
+```sh
+cd './62луна_v0'
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Откройте [localhost:3000](http://localhost:3000). Гостевой режим использует встроенный профиль и начальные значения фронтов. Для сборки и запуска production-версии выполните `pnpm build && pnpm start`.
+
+Для учётных записей и сохранения прогресса нужны PostgreSQL и Better Auth. Задайте `DATABASE_URL`, `BETTER_AUTH_SECRET` и адрес приложения в `BETTER_AUTH_URL` (локально — `http://localhost:3000`). Перед первым входом создайте таблицы по [схеме Drizzle](./62луна_v0/lib/db/schema.ts) и заполните `war_fronts` тремя записями из [`defaultWarFronts`](./62луна_v0/lib/game-data.ts). В экспорте v0 отсутствуют готовые миграции и скрипт начального заполнения.
