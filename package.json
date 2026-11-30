@@ -1,0 +1,14 @@
+{
+  "name": "gloamward-bellfall-siege",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A shared dark-fantasy browser siege RPG",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "smoke": "node smoke.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

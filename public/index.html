@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131a">
+  <meta name="description" content="Lead a warband through the Gloamward sieges.">
+  <title>Gloamward — The Bellfall Siege</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Gloamward action RPG">
+    <canvas id="arena" width="960" height="600" aria-label="Top-down siege battlefield with your champion and warband"></canvas>
+    <div class="screen-vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#map" aria-label="Gloamward campaign map">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="presentation"><path d="M14 5h12l-2 8 5 5v10l-9 7-9-7V18l5-5z"/><path d="M16 18h8v10l-4 3-4-3z"/><path d="M20 10v9m-4 4 4-4 4 4"/></svg>
+        </span>
+        <span><strong>GLOAMWARD</strong><small>THE BELLFALL SIEGE</small></span>
+      </a>
+      <div class="campaign-status">
+        <span class="live-dot"></span>
+        <div><strong id="mode-caption">THE NIGHT FRONT</strong><small id="sync-caption">Campaign ledger linked</small></div>
+      </div>
+      <div class="top-right">
+        <span class="season-tag">MARCH <b>09</b></span>
+        <button class="icon-button" id="map-button" type="button" aria-label="Return to campaign map" title="Campaign map (Escape)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20zM8.5 4v13.5M15.5 6.5V20"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="frontline-ribbon" aria-live="polite">
+      <span class="ribbon-kicker" id="front-kicker">BORDERLANDS · LAST LIGHT</span>
+      <h1 id="front-title">A bell tolls beneath the marsh.</h1>
+      <div class="frontline-meta"><span id="front-location">ROOKFEN CAUSEWAY</span><i></i><span id="front-tier">THREAT I</span><i></i><span id="front-wave">WAR COUNCIL</span></div>
+    </div>
+
+    <aside class="territory-panel glass-panel" aria-label="Campaign territories">
+      <div class="panel-heading"><div><span class="eyebrow">THE MARCHES</span><h2>Choose a front</h2></div><span class="seal-mark" aria-hidden="true">✳</span></div>
+      <div id="territory-list" class="territory-list">
+        <button class="territory-card selected" data-territory="rookfen" type="button">
+          <span class="territory-glyph marsh-glyph" aria-hidden="true"><i></i><b></b></span>
+          <span class="territory-copy"><strong>Rookfen Causeway</strong><small>THE DROWNED ROAD</small><em>Unclaimed · Tier I</em></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="territory-card" data-territory="orchard" type="button">
+          <span class="territory-glyph orchard-glyph" aria-hidden="true"><i></i><b></b></span>
+          <span class="territory-copy"><strong>Sable Orchard</strong><small>THE CINDER TREES</small><em>Unclaimed · Tier I</em></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="territory-card" data-territory="bellglass" type="button">
+          <span class="territory-glyph keep-glyph" aria-hidden="true"><i></i><b></b></span>
+          <span class="territory-copy"><strong>Bellglass Keep</strong><small>THE LAST TOWER</small><em>Unclaimed · Tier I</em></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <div class="faction-ledger">
+        <div class="ledger-title"><span class="eyebrow">THE LONG WAR</span><span>CAPTURES</span></div>
+        <div class="faction-score"><i class="score-swatch cinder-swatch"></i><span>Cinder Vow</span><b id="cinder-score">00</b></div>
+        <div class="faction-score"><i class="score-swatch veil-swatch"></i><span>Veil Court</span><b id="veil-score">00</b></div>
+      </div>
+    </aside>
+
+    <aside class="warband-panel glass-panel" aria-label="Champion and warband">
+      <div class="warband-heading"><div><span class="eyebrow">YOUR CHAMPION</span><h2 id="champion-name">THE BELL-RIDER</h2></div><span class="level-seal"><b id="level-value">01</b><small>LVL</small></span></div>
+      <p class="champion-quote" id="faction-motto">A nameless oath waits to be sworn.</p>
+      <div class="faction-picker" id="faction-picker">
+        <span class="eyebrow">CHOOSE YOUR BANNER</span>
+        <button class="faction-choice cinder-choice" data-faction="cinder" type="button">
+          <i class="banner-mark">✦</i><span><strong>Cinder Vow</strong><small>Keep the last fire.</small></span><b class="choice-mark">+</b>
+        </button>
+        <button class="faction-choice veil-choice" data-faction="veil" type="button">
+          <i class="banner-mark">✧</i><span><strong>Veil Court</strong><small>Bind the dark with song.</small></span><b class="choice-mark">+</b>
+        </button>
+      </div>
+      <div class="warband-roster">
+        <div class="roster-label"><span class="eyebrow">WICKGUARD COMPANY</span><span><b id="troop-count">03</b> / 08</span></div>
+        <div class="troop-pips" id="troop-pips" aria-label="Three recruited troops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="order-state"><span class="order-indicator"></span><span id="order-caption">Awaiting your command</span></div>
+      </div>
+      <button id="recruit-button" class="recruit-button" type="button"><span class="recruit-glyph">＋</span><span>Recruit a Wickguard<small>14 cinders</small></span><span class="recruit-key">R</span></button>
+      <button id="deploy-button" class="deploy-button" type="button"><span class="deploy-symbol">⟶</span><span>DEPLOY TO ROOKFEN</span><small>ENTER THE SIEGE</small></button>
+      <p class="party-note"><span class="live-dot"></span><span id="party-caption">The march answers every banner.</span></p>
+    </aside>
+
+    <section class="bottom-hud" aria-label="Combat status and controls">
+      <div class="vital-card hud-panel">
+        <div class="vital-top"><span class="eyebrow">VITALS</span><span class="vital-numbers"><b id="health-value">100</b><i> / </i><span id="health-max">100</span></span></div>
+        <div class="health-track"><span id="health-fill"></span><i></i></div>
+        <div class="xp-row"><span>WARDEN'S RENOWN</span><span>LV <b id="xp-level">01</b></span></div>
+        <div class="xp-track"><span id="xp-fill"></span></div>
+      </div>
+      <div class="combat-controls hud-panel">
+        <div class="control-title"><span class="eyebrow">FIELD ORDERS</span><span id="battle-participants">NO ACTIVE SIEGE</span></div>
+        <div class="control-buttons">
+          <button class="control-action strike-action" id="strike-button" type="button"><kbd>SPACE</kbd><span><b>Strike</b><small>Point and click a foe</small></span></button>
+          <button class="control-action bell-action" id="bell-button" type="button"><kbd>Q</kbd><span><b>Bell burst</b><small>Clear the near field</small></span></button>
+          <button class="control-action order-action" id="advance-button" type="button"><kbd>Z</kbd><span><b>Advance</b><small>Troops attack harder</small></span></button>
+          <button class="control-action order-action" id="brace-button" type="button"><kbd>X</kbd><span><b>Brace</b><small>Troops shield the line</small></span></button>
+        </div>
+      </div>
+      <div class="resource-card hud-panel">
+        <div class="resource-heading"><span class="eyebrow">WAR CHEST</span><span class="bag-mark" aria-hidden="true">◇</span></div>
+        <div class="currency"><span class="cinder-coin" aria-hidden="true">✦</span><b id="cinders-value">030</b><small>CINDERS</small></div>
+        <div class="loot-line"><span>LAST RELIC</span><b id="last-loot">—</b></div>
+      </div>
+    </section>
+
+    <div id="combat-hint" class="combat-hint" aria-live="polite"><span class="hint-cross">✣</span> Click the ground to move · click a foe to strike</div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <section id="victory-screen" class="victory-screen" aria-live="polite" hidden>
+      <div class="victory-card glass-panel">
+        <div class="victory-emblem" aria-hidden="true">✦</div>
+        <span class="eyebrow">THE BELL FALLS SILENT</span>
+        <h2>Siege broken.</h2>
+        <p id="victory-copy">Your banner rises above the causeway.</p>
+        <div class="reward-grid">
+          <div><span>RENOWN</span><b id="reward-xp">+000 XP</b></div>
+          <div><span>CINDERS</span><b id="reward-cinders">+00</b></div>
+          <div><span>RELIC</span><b id="reward-loot">—</b></div>
+        </div>
+        <div class="victory-actions"><button id="return-map-button" class="quiet-button" type="button">Return to the map</button><button id="redeploy-button" class="deploy-button" type="button">SIEGE AGAIN</button></div>
+      </div>
+    </section>
+  </main>
+  <script src="/runtime.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
